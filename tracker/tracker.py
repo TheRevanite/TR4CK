@@ -66,7 +66,6 @@ class Tracker:
 
             results.append((matched_id, (x1, y1, x2, y2), conf, cls))
 
-        # 🧹 DELETE OLD OBJECTS
         EXPIRY_FRAMES = 5  # frames of inactivity before deleting
         for fname in os.listdir(self.memory_dir):
             if not fname.endswith(".json"):
@@ -77,7 +76,7 @@ class Tracker:
             last_seen = obj.get("last_seen_frame", -1)
             if frame_num - last_seen > EXPIRY_FRAMES:
                 os.remove(path)
-                print(f"🗑️ Deleted object {obj['id']} (inactive for {frame_num - last_seen} frames)")
+                print(f"[DELETE] Deleted object {obj['id']} (inactive for {frame_num - last_seen} frames)")
 
         return results
 
