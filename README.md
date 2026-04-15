@@ -35,7 +35,7 @@ TR4CK/
 
 1. **Clone or download the project:**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/meghmavani/TR4CK.git
    cd TR4CK
    ```
 
